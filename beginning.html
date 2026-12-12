@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160711">
+  <title>يوم بدأت حكايتنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .beginning-page {
+      min-height: 100svh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 35%, #54152f 0%, #290b20 45%, #160711 85%);
+    }
+
+    .beginning-content {
+      position: relative;
+      z-index: 2;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 55px 20px;
+      text-align: center;
+      animation: sceneAppear 1.5s ease both;
+    }
+
+    .chapter-label {
+      color: #d9b77a;
+      letter-spacing: 4px;
+      font: 11px Georgia, serif;
+      margin-bottom: 25px;
+    }
+
+    .chapter-title {
+      font: 700 clamp(38px, 8vw, 68px)/1.5 'Amiri', serif;
+      color: #fff0f4;
+      text-shadow: 0 0 35px #d94d86;
+    }
+
+    .chapter-subtitle {
+      color: #e8b8c9;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    .date-display {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 3vw, 25px);
+      margin: 42px 0 25px;
+      color: #e7c38d;
+      font: 700 clamp(42px, 9vw, 75px) Georgia, serif;
+      text-shadow: 0 0 30px rgba(231,195,141,.35);
+    }
+
+    .date-dot {
+      font-size: .45em;
+      color: #f09ab9;
+    }
+
+    .date-year {
+      display: block;
+      color: #d9a0a9;
+      font: 15px Georgia, serif;
+      letter-spacing: 7px;
+      margin-top: -12px;
+    }
+
+    .timeline-line {
+      width: 1px;
+      height: 65px;
+      margin: 28px auto;
+      background: linear-gradient(transparent, #d9b77a, transparent);
+    }
+
+    .counter-heading {
+      color: #f5dce4;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .time-counter {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(65px, 105px));
+      gap: 12px;
+      direction: ltr;
+    }
+
+    .time-unit {
+      padding: 18px 7px;
+      border: 1px solid rgba(217,183,122,.3);
+      border-radius: 17px;
+      background: rgba(255,255,255,.045);
+      box-shadow: inset 0 0 25px rgba(217,183,122,.035);
+      backdrop-filter: blur(10px);
+    }
+
+    .time-number {
+      display: block;
+      color: #fff0f4;
+      font: 700 clamp(25px, 5vw, 38px) Georgia, serif;
+    }
+
+    .time-label {
+      display: block;
+      color: #d9b77a;
+      font: 11px 'Cairo', sans-serif;
+      margin-top: 7px;
+    }
+
+    .memory-placeholder {
+      max-width: 500px;
+      margin: 28px auto 0;
+      color: #d9aab9;
+      font: 20px/2 'Amiri', serif;
+    }
+
+    .chapter-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 35px;
+    }
+
+    .chapter-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 145px;
+      padding: 12px 22px;
+      border-radius: 40px;
+      text-decoration: none;
+      font: 700 13px 'Cairo', sans-serif;
+      transition: .3s;
+    }
+
+    .chapter-next {
+      background: linear-gradient(110deg, #d6a47d, #f1c6bc);
+      color: #2a0c1b;
+    }
+
+    .chapter-back {
+      border: 1px solid rgba(217,183,122,.4);
+      color: #e9c8d4;
+    }
+
+    .chapter-link:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(231,143,171,.3);
+    }
+
+    @media(max-width:480px) {
+      .time-counter {
+        grid-template-columns: repeat(2, minmax(105px, 125px));
+      }
+
+      .date-display {
+        margin-top: 30px;
+      }
+
+      .beginning-content {
+        padding-top: 45px;
+        padding-bottom: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body class="beginning-page">
+  <div class="cinema-grain"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="stars"></div>
+
+  <main class="beginning-content">
+    <p class="chapter-label">CHAPTER 01 — THE BEGINNING</p>
+
+    <h1 class="chapter-title">وهنا بدأت حكايتنا</h1>
+    <p class="chapter-subtitle">يوم واحد.. غيّر معنى أيام كتير</p>
+
+    <div class="date-display">
+      <span>25</span>
+      <span class="date-dot">.</span>
+      <span>12</span>
+      <span class="date-dot">.</span>
+      <span>2025</span>
+    </div>
+
+    <span class="date-year">DECEMBER · 2025</span>
+
+    <div class="timeline-line"></div>
+
+    <p class="counter-heading">من يوم ما بقينا حكاية واحدة..</p>
+
+    <div class="time-counter">
+      <div class="time-unit">
+        <span class="time-number" id="days">000</span>
+        <span class="time-label">يوم</span>
+      </div>
+
+      <div class="time-unit">
+        <span class="time-number" id="hours">00</span>
+        <span class="time-label">ساعة</span>
+      </div>
+
+      <div class="time-unit">
+        <span class="time-number" id="minutes">00</span>
+        <span class="time-label">دقيقة</span>
+      </div>
+
+      <div class="time-unit">
+        <span class="time-number" id="seconds">00</span>
+        <span class="time-label">ثانية</span>
+      </div>
+    </div>
+
+    <div class="memory-placeholder">
+  <p>
+    كوتي.. ❤️
+    <br>
+    يمكن بالنسبالناس يوم 25 ديسمبر كان يوم عادي،
+    لكنه بالنسبالي اليوم اللي بدأت فيه حكاية بقيت أتمنى
+    إنها تفضل مكملة معايا العمر كله.
+  </p>
+
+  <p>
+    من اليوم ده، بقى فيه حد وجوده يفرق،
+    وحد صوته يطمن، وحد مجرد التفكير فيه
+    قادر يخلّي اليوم أحلى مهما كان صعب.
+  </p>
+
+  <p>
+    أنا مش عارف الأيام اللي جاية مخبّيالنا إيه،
+    بس عارف إن وجودك في حياتي حاجة أتمنى أحافظ عليها،
+    وإن كل يوم بيعدّي بيخليني أتمنى نعيش أيام أكتر سوا.
+  </p>
+</div>
+
+    <div class="chapter-actions">
+      <a href="memories.html" class="chapter-link chapter-next">
+        نكمل الحكاية ←
+      </a>
+
+      <a href="index.html" class="chapter-link chapter-back">
+        → رجوع
+      </a>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const startDate = new Date(2025, 11, 25, 0, 0, 0);
+
+    function updateLoveCounter() {
+      const now = new Date();
+      let difference = Math.max(0, now - startDate);
+
+      const days = Math.floor(difference / 86400000);
+      difference %= 86400000;
+
+      const hours = Math.floor(difference / 3600000);
+      difference %= 3600000;
+
+      const minutes = Math.floor(difference / 60000);
+      const seconds = Math.floor((difference % 60000) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(3, "0");
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateLoveCounter();
+    setInterval(updateLoveCounter, 1000);
+  </script>
+</body>
+</html>

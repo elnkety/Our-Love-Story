@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160711">
+  <title>أرشيف ذكرياتنا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .memories-page {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 50% 10%, #4a142e, #210a1a 55%, #120610);
+    }
+
+    .memories-content {
+      position: relative;
+      z-index: 2;
+      width: min(1050px, 100%);
+      margin: auto;
+      padding: 65px 24px 55px;
+      animation: sceneAppear 1.3s ease both;
+    }
+
+    .memory-heading { text-align: center; }
+
+    .memory-eyebrow {
+      color: #d9b77a;
+      font: 11px Georgia, serif;
+      letter-spacing: 4px;
+    }
+
+    .memory-heading h1 {
+      color: #fff0f4;
+      font: 700 clamp(43px, 8vw, 68px)/1.5 'Amiri', serif;
+      margin-top: 14px;
+      text-shadow: 0 0 30px #b83d70;
+    }
+
+    .memory-heading p {
+      color: #e8b8c9;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .memory-rule {
+      width: 90px;
+      height: 1px;
+      margin: 25px auto 45px;
+      background: linear-gradient(90deg, transparent, #d9b77a, transparent);
+    }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .memory-card {
+      position: relative;
+      min-height: 245px;
+      overflow: hidden;
+      text-align: right;
+      padding: 27px;
+      border: 1px solid rgba(217,183,122,.25);
+      border-radius: 22px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.015));
+      box-shadow: 0 18px 55px rgba(0,0,0,.18);
+      backdrop-filter: none;
+      transition: .4s ease;
+    }
+
+    .memory-card::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: #b52c63;
+      filter: blur(85px);
+      opacity: .14;
+      left: -90px;
+      bottom: -100px;
+      pointer-events: none;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(232,183,151,.65);
+      box-shadow: 0 20px 60px rgba(183,55,104,.15);
+    }
+
+    .memory-number {
+      color: #d9b77a;
+      font: 12px Georgia, serif;
+      letter-spacing: 3px;
+    }
+
+    .memory-icon {
+      display: block;
+      font-size: 31px;
+      margin: 15px 0 9px;
+      filter: drop-shadow(0 0 12px rgba(238,151,184,.45));
+    }
+
+    .memory-card h2 {
+      color: #fff0f4;
+      font: 700 29px 'Amiri', serif;
+    }
+
+    .memory-card p {
+      color: #d9b7c4;
+      font-size: 12px;
+      line-height: 2;
+      margin-top: 5px;
+    }
+
+    .open-memory {
+      margin-top: 19px;
+      padding: 9px 20px;
+      border: 1px solid rgba(217,183,122,.5);
+      border-radius: 30px;
+      background: rgba(217,183,122,.08);
+      color: #f0d3dc;
+      font: 600 12px 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .open-memory:hover {
+      color: #260d1b;
+      background: #e4bd9b;
+    }
+
+    .memory-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(10,3,9,.88);
+      backdrop-filter: none;
+    }
+
+    .memory-modal.active {
+      display: grid;
+      animation: fadeUp .35s ease both;
+    }
+
+    .memory-detail {
+      position: relative;
+      width: min(550px, 100%);
+      max-height: 90svh;
+      overflow-y: auto;
+      padding: 38px 28px;
+      border: 1px solid rgba(217,183,122,.4);
+      border-radius: 25px;
+      text-align: center;
+      background: linear-gradient(145deg, #421329, #1b0916);
+      box-shadow: 0 0 80px rgba(186,55,111,.2);
+    }
+
+    .close-memory {
+      position: absolute;
+      top: 13px;
+      left: 17px;
+      width: 37px;
+      height: 37px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.06);
+      font-size: 21px;
+      cursor: pointer;
+    }
+
+    .detail-number {
+      color: #d9b77a;
+      font: 12px Georgia, serif;
+      letter-spacing: 3px;
+    }
+
+    .memory-detail h2 {
+      margin-top: 15px;
+      color: #fff0f4;
+      font: 700 38px 'Amiri', serif;
+    }
+
+    .detail-date {
+      color: #d9b77a;
+      margin-top: 7px;
+      font-size: 12px;
+    }
+
+    .detail-divider {
+      width: 55px;
+      height: 1px;
+      background: #d9b77a;
+      margin: 23px auto;
+    }
+
+    .detail-writing {
+      color: #f0d9e1;
+      font: 20px/2.2 'Amiri', serif;
+      white-space: pre-wrap;
+      text-align: right;
+    }
+
+    .memory-navigation {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .memory-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      padding: 12px 22px;
+      border: 1px solid rgba(217,183,122,.4);
+      border-radius: 35px;
+      color: #f0d3dc;
+      text-decoration: none;
+      font: 700 12px 'Cairo', sans-serif;
+      transition: .3s;
+    }
+
+    .memory-nav.primary {
+      color: #2a0c1b;
+      border: 0;
+      background: linear-gradient(110deg, #d6a47d, #f1c6bc);
+    }
+
+    .memory-nav:hover { transform: translateY(-4px); }
+
+    @media(max-width:650px) {
+      .memories-content { padding: 45px 17px; }
+      .memory-grid { grid-template-columns: 1fr; gap: 15px; }
+      .memory-card { min-height: 220px; padding: 23px; }
+      .memory-detail { padding: 42px 22px 30px; }
+    }
+  </style>
+</head>
+
+<body class="memories-page">
+  <div class="cinema-grain"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="stars"></div>
+
+  <main class="memories-content">
+    <header class="memory-heading">
+      <p class="memory-eyebrow">CHAPTER 02 — OUR MEMORIES</p>
+      <h1>أرشيف حكايتنا</h1>
+      <p>مش كل الذكريات بتتحكي.. فيه ذكريات بتفضل عايشة جوانا ❤️</p>
+      <div class="memory-rule"></div>
+    </header>
+
+    <section class="memory-grid">
+
+      <article class="memory-card">
+        <span class="memory-number">MEMORY 001</span>
+        <span class="memory-icon">✦</span>
+        <h2>أول الحكاية</h2>
+        <p>يوم دخلتي فيه حياتي وبدأت حكاية مختلفة..</p>
+        <button class="open-memory" data-memory="0">اكتشفي الذكرى ←</button>
+      </article>
+
+      <article class="memory-card">
+        <span class="memory-number">MEMORY 002</span>
+        <span class="memory-icon">♡</span>
+        <h2>أول لحظة مميزة</h2>
+        <p>تفاصيل صغيرة.. بس مكانها كبير في قلبي.</p>
+        <button class="open-memory" data-memory="1">اكتشفي الذكرى ←</button>
+      </article>
+
+      <article class="memory-card">
+        <span class="memory-number">MEMORY 003</span>
+        <span class="memory-icon">❀</span>
+        <h2>أحلى يوم</h2>
+        <p>مش لازم يكون يوم مثالي.. كفاية إنك فيه.</p>
+        <button class="open-memory" data-memory="2">اكتشفي الذكرى ←</button>
+      </article>
+
+      <article class="memory-card">
+        <span class="memory-number">MEMORY 004</span>
+        <span class="memory-icon">∞</span>
+        <h2>لسه في حكايات</h2>
+        <p>والأجمل إن اللي جاي لسه ما اتحكاش.</p>
+        <button class="open-memory" data-memory="3">اكتشفي الذكرى ←</button>
+      </article>
+
+    </section>
+
+    <nav class="memory-navigation">
+      <a class="memory-nav primary" href="treasures.html">اكتشفي المفاجآت ←</a>
+      <a class="memory-nav" href="beginning.html">الرجوع للبداية</a>
+    </nav>
+  </main>
+
+  <div class="memory-modal" id="memoryModal" aria-hidden="true">
+    <section class="memory-detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="close-memory" id="closeMemory" aria-label="إغلاق">×</button>
+      <p class="detail-number" id="detailNumber">MEMORY 001</p>
+      <h2 id="detailTitle">عنوان الذكرى</h2>
+      <p class="detail-date" id="detailDate"></p>
+      <div class="detail-divider"></div>
+      <p class="detail-writing" id="detailWriting"></p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    const memories = [
+      {
+        title: "أول الحكاية",
+        date: "25 ديسمبر 2025",
+        text: `عارفة يا كوتي؟
+في تواريخ كتير بنعدّي عليها وننساها، وفي تواريخ بتفضل محفورة جوانا مهما عدى الوقت.
+
+ويوم 25 ديسمبر بقى بالنسبالي واحد من التواريخ دي.
+اليوم اللي بدأت فيه حكايتنا، واللي من بعده بقى فيه إنسانة ليها مكان مختلف جوا قلبي.
+
+يمكن وقتها ماكنتش أعرف كل اللي الأيام هتحمله لينا، لكن دلوقتي عارف إن وجودك في حياتي من الحاجات اللي تستاهل إني أحمد ربنا عليها كل يوم.
+
+دي مش مجرد بداية حكاية.. دي بداية حاجة نفسي تفضل مكملة. ❤️`
+      },
+      {
+        title: "أول لحظة مميزة",
+        date: "",
+        text: `فيه لحظات مش محتاجة تكون كبيرة عشان تفضل في القلب.
+
+ممكن كلمة بسيطة منك تغيّر يوم كامل، وممكن ضحكة منك تخلّي كل حاجة أهون، وممكن مجرد وجودك يخليني أحس إن الدنيا لسه فيها حاجات حلوة.
+
+أنا بحب التفاصيل اللي تخصك، وبحب إنك بقيتي جزء من يومي وتفكيري، وبحب الإحساس اللي بييجي مع كل مرة أفتكرك فيها.
+
+يمكن إنتِ مش واخدة بالك من تأثيرك عليّا، بس صدقيني.. ليكي مكانة أكبر بكتير من اللي الكلام يقدر يوصفه. ❤️`
+      },
+      {
+        title: "أحلى يوم",
+        date: "",
+        text: `لو سألتيني إيه أحلى يوم؟
+مش عارف أختار يوم واحد وأقول هو ده.
+
+لأن الحلو مش دايمًا بيكون في مناسبة كبيرة، ساعات بيكون في كلام طويل، أو ضحكة من القلب، أو وقت بنكون فيه قريبين من بعض حتى لو بينا مسافات.
+
+أحلى الأيام بالنسبالي هي الأيام اللي بتكوني فيها مبسوطة، واللي أقدر أشوف فيها ضحكتك وأحس إنك بخير.
+
+ونفسي الأيام اللي جاية تكون مليانة لحظات حلوة تستاهل نرجعلها ونفتكرها وإحنا بنبتسم. ❤️`
+      },
+      {
+        title: "لسه في حكايات",
+        date: "والحكاية مستمرة...",
+        text: `كوتي، إحنا لسه في أول الطريق، ولسه فيه أيام كتير مستنيانا.
+
+لسه فيه ضحكات هنضحكها، وحكايات هنتكلم عنها، وتفاصيل صغيرة هتبقى ذكريات كبيرة مع الوقت.
+
+مش بوعدك إن كل يوم هيكون مثالي، لكن أتمنى نفضل نختار بعض، ونفهم بعض، ونكون سند لبعض مهما الأيام اتغيرت.
+
+أنا مش عايز الحكاية تقف عند أجمل ذكرى.. أنا نفسي كل يوم نعيش فيه سوا يكون بداية لذكرى أجمل.
+
+لسه عندنا حكايات كتير يا كوتي.. ودي أكتر حاجة متحمس ليها. ❤️`
+      }
+    ];
+
+    const modal = document.getElementById("memoryModal");
+    const closeButton = document.getElementById("closeMemory");
+
+    function openMemory(index) {
+      const memory = memories[index];
+
+      document.getElementById("detailNumber").textContent =
+        "MEMORY " + String(index + 1).padStart(3, "0");
+
+      document.getElementById("detailTitle").textContent = memory.title;
+      document.getElementById("detailDate").textContent = memory.date;
+      document.getElementById("detailWriting").textContent =
+        memory.text || "هذه المساحة مخصصة لذكراك وكلامك..";
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+      closeButton.focus();
+    }
+
+    function closeMemory() {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    document.querySelectorAll(".open-memory").forEach(button => {
+      button.addEventListener("click", () => {
+        openMemory(Number(button.dataset.memory));
+      });
+    });
+
+    closeButton.addEventListener("click", closeMemory);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeMemory();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeMemory();
+    });
+  </script>
+</body>
+</html>

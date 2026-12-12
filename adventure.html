@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160711">
+  <title>مغامرة كوتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .adventure-page {
+      min-height: 100svh;
+      overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% 25%, #51152f, #220a1b 60%, #120610);
+    }
+    .adventure-wrap {
+      position: relative; z-index: 2;
+      width: min(750px, 100%);
+      min-height: 100svh; margin: auto;
+      padding: 55px 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .adventure-label {
+      color: #d9b77a; font: 11px Georgia,serif;
+      letter-spacing: 4px;
+    }
+    .adventure-title {
+      color: #fff0f4; font: 700 clamp(40px,8vw,65px) 'Amiri',serif;
+      margin-top: 15px;
+    }
+    .adventure-subtitle { color: #e8b8c9; font-size: 14px; margin: 8px 0 28px; }
+    .progress-track {
+      width: min(420px,100%); height: 5px;
+      border-radius: 9px; background: #ffffff18;
+      overflow: hidden; margin-bottom: 30px;
+    }
+    .progress-fill {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg,#d9b77a,#ed91b5);
+      transition: width .4s;
+    }
+    .question-card {
+      width: min(540px,100%);
+      padding: 30px 23px;
+      border: 1px solid #d9b77a55;
+      border-radius: 24px;
+      background: #ffffff0b;
+      box-shadow: 0 20px 70px #0004;
+      backdrop-filter: none;
+    }
+    .question-count { color: #d9b77a; font: 12px Georgia,serif; letter-spacing: 2px; }
+    .question-text {
+      color: #fff0f4; font: 700 29px/1.7 'Amiri',serif;
+      margin: 15px 0 24px;
+    }
+    .answer-list { display: grid; gap: 12px; }
+    .answer-option {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid #e7b9c333; border-radius: 14px;
+      background: #ffffff09; color: #f6dce5;
+      font: 600 14px 'Cairo',sans-serif;
+      cursor: pointer; transition: .25s;
+    }
+    .answer-option:hover {
+      border-color: #d9b77a; background: #d9b77a18;
+      transform: translateY(-2px);
+    }
+    .answer-option.selected {
+      border-color: #e9c28e; background: #d9b77a24;
+      color: #fff;
+    }
+    .question-feedback {
+      min-height: 34px; color: #e8b8c9;
+      font: 17px 'Amiri',serif; margin-top: 17px;
+    }
+    .adventure-next {
+      display: none; margin: 10px auto 0;
+      padding: 12px 30px; border: 0; border-radius: 30px;
+      color: #2a0c1b; background: linear-gradient(110deg,#d6a47d,#f1c6bc);
+      font: 700 13px 'Cairo',sans-serif; cursor: pointer;
+    }
+    .adventure-next.visible { display: inline-block; }
+    .adventure-finish { display: none; }
+    .adventure-finish.visible { display: block; animation: sceneAppear 1s both; }
+    .finish-symbol { font-size: 65px; margin-bottom: 15px; }
+    .finish-title { color: #fff0f4; font: 700 40px 'Amiri',serif; }
+    .finish-text { color: #e8b8c9; font: 19px/2 'Amiri',serif; margin: 15px 0; }
+    .adventure-link {
+      display: inline-block; margin-top: 20px;
+      padding: 13px 27px; border-radius: 30px;
+      color: #2a0c1b; background: linear-gradient(110deg,#d6a47d,#f1c6bc);
+      text-decoration: none; font-weight: 800; font-size: 13px;
+    }
+    .adventure-back {
+      margin-top: 25px; color: #d9b7c4;
+      font-size: 12px; text-decoration: none;
+    }
+  </style>
+</head>
+<body class="adventure-page">
+  <div class="cinema-grain"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="stars"></div>
+
+  <main class="adventure-wrap">
+    <p class="adventure-label">CHAPTER 04 — A LITTLE ADVENTURE</p>
+    <h1 class="adventure-title">مغامرة كوتي</h1>
+    <p class="adventure-subtitle">أربع محطات صغيرة.. وفي آخرهم حاجة حلوة مستنياكي ❤️</p>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <section class="question-card" id="questionCard">
+      <p class="question-count" id="questionCount">QUESTION 01</p>
+      <h2 class="question-text" id="questionText"></h2>
+      <div class="answer-list" id="answerList"></div>
+      <p class="question-feedback" id="feedback"></p>
+      <button class="adventure-next" id="nextQuestion">كمّلي المغامرة ←</button>
+    </section>
+
+    <section class="adventure-finish" id="adventureFinish">
+      <div class="finish-symbol">✧ ♡ ✧</div>
+      <h2 class="finish-title">وصلتي لنهاية المغامرة!</h2>
+      <p class="finish-text">
+        خلصت الأسئلة.. بس حكايتنا لسه مكملة.
+        <br>
+        ولسه فيه لحظات كتير مستنية تيجي،
+        <br>
+        وفصول أجمل لسه ما اتكتبتش.
+        <br>
+        دلوقتي جه وقت المفاجأة اللي مستنياكي ❤️
+      </p>
+      <a href="surprise.html" class="adventure-link">افتحي المفاجأة الكبيرة ←</a>
+    </section>
+
+    <a href="treasures.html" class="adventure-back">العودة إلى الصناديق السرية</a>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    const questions = [
+      {
+        question: "لو حكايتنا ليها عنوان في كتاب.. تختاري إيه؟",
+        answers: [
+          "حكاية بدأت يوم 25 ديسمبر",
+          "تفاصيل صغيرة وحب كبير",
+          "لسه أجمل فصل جاي",
+          "حكاية كوتي وأنا ❤️"
+        ]
+      },
+      {
+        question: "لو اليوم كله لينا.. إيه أكتر حاجة تحبي نعملها؟",
+        answers: [
+          "نخرج ونكتشف مكان جديد",
+          "نتفرج على فيلم ونقرب من بعض",
+          "نتكلم ونضحك من غير ما نحس بالوقت",
+          "نسيب اليوم يفاجئنا"
+        ]
+      },
+      {
+        question: "لو هتبعتيلي رسالة من غير كلام.. هتكون إيه؟",
+        answers: [
+          "نظرة فيها كلام كتير",
+          "حضن يختصر كل الكلام",
+          "ابتسامة من القلب",
+          "كل دول.. ومش كفاية ❤️"
+        ]
+      },
+      {
+        question: "جاهزة نفتح باب الفصل اللي جاي من حكايتنا؟",
+        answers: [
+          "جاهزة من زمان!",
+          "يلا.. متحمسة أعرف",
+          "أكيد، وريني المفاجأة",
+          "افتحها بقى بسرعة! ❤️"
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    let selectedAnswer = null;
+
+    const questionCard = document.getElementById("questionCard");
+    const questionText = document.getElementById("questionText");
+    const questionCount = document.getElementById("questionCount");
+    const answerList = document.getElementById("answerList");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextQuestion");
+    const progressFill = document.getElementById("progressFill");
+
+    function renderQuestion() {
+      const item = questions[currentQuestion];
+      selectedAnswer = null;
+
+      questionCount.textContent =
+        "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
+
+      questionText.textContent = item.question;
+      answerList.innerHTML = "";
+      feedback.textContent = "";
+      nextButton.classList.remove("visible");
+
+      progressFill.style.width =
+        (currentQuestion / questions.length * 100) + "%";
+
+      item.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.className = "answer-option";
+        button.textContent = answer;
+
+        button.addEventListener("click", () => {
+          selectedAnswer = index;
+
+          answerList.querySelectorAll("button").forEach(b => {
+            b.classList.remove("selected");
+          });
+
+          button.classList.add("selected");
+          feedback.textContent = "اختيارك حلو.. يلا نشوف المحطة اللي بعدها ❤️";
+          nextButton.classList.add("visible");
+        });
+
+        answerList.appendChild(button);
+      });
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (selectedAnswer === null) return;
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        renderQuestion();
+      } else {
+        progressFill.style.width = "100%";
+        questionCard.style.display = "none";
+        document.getElementById("adventureFinish").classList.add("visible");
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>

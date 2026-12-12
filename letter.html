@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160711">
+  <title>رسالة أخيرة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .letter-page {
+      min-height: 100svh; overflow-x: hidden;
+      background: radial-gradient(ellipse at 50% 25%,#51152f,#220a1b 60%,#120610);
+    }
+    .letter-content {
+      position: relative; z-index: 2;
+      min-height: 100svh; padding: 45px 20px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .letter-label { color: #d9b77a; font: 11px Georgia,serif; letter-spacing: 4px; }
+    .letter-title {
+      color: #fff0f4; font: 700 clamp(42px,8vw,65px) 'Amiri',serif;
+      margin: 15px 0 8px;
+    }
+    .letter-intro { color: #e8b8c9; font-size: 13px; margin-bottom: 32px; }
+    .envelope-button {
+      position: relative; width: min(330px,85vw); height: 220px;
+      border: 0; background: transparent; cursor: pointer;
+      perspective: 900px; transition: transform .4s;
+    }
+    .envelope-button:hover { transform: translateY(-5px); }
+    .envelope-body {
+      position: absolute; inset: 30px 0 0;
+      border-radius: 7px;
+      background: linear-gradient(145deg,#d9a0a9,#9f526f);
+      box-shadow: 0 20px 50px #0006,0 0 30px #e78fab33;
+      overflow: hidden;
+    }
+    .envelope-body::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(35deg,transparent 49.5%,#f0c1c1 50%,transparent 50.7%),
+                  linear-gradient(-35deg,transparent 49.5%,#c77c91 50%,transparent 50.7%);
+    }
+    .envelope-flap {
+      position: absolute; top: 30px; left: 0;
+      width: 100%; height: 120px;
+      background: #e8b6bc;
+      clip-path: polygon(0 0,100% 0,50% 100%);
+      transform-origin: top; transition: transform .9s ease;
+      z-index: 3;
+    }
+    .envelope-seal {
+      position: absolute; z-index: 4;
+      top: 105px; left: 50%; transform: translateX(-50%);
+      width: 48px; height: 48px; border-radius: 50%;
+      display: grid; place-items: center;
+      color: #fff0f4; background: #721d40;
+      box-shadow: 0 0 20px #721d4066;
+      font-size: 23px; transition: opacity .4s;
+    }
+    .envelope-paper {
+      position: absolute; z-index: 2;
+      top: 42px; left: 10%; width: 80%; height: 145px;
+      background: #fff0df; border-radius: 4px;
+      transition: transform 1s .3s;
+    }
+    .envelope-paper::after {
+      content: "♡"; color: #a54b6d;
+      font-size: 35px; position: absolute;
+      top: 42px; left: 50%; transform: translateX(-50%);
+    }
+    .envelope-button.opened .envelope-flap { transform: rotateX(180deg); z-index: 1; }
+    .envelope-button.opened .envelope-paper { transform: translateY(-115px); }
+    .envelope-button.opened .envelope-seal { opacity: 0; }
+    .tap-hint { color: #d9b77a; font-size: 12px; margin-top: 13px; }
+    .letter-paper {
+      display: none; width: min(600px,100%);
+      margin-top: 25px; padding: 30px 25px;
+      border: 1px solid #d9b77a66; border-radius: 8px;
+      background: linear-gradient(145deg,#fff3e6,#f0d9d0);
+      color: #4c1c31; text-align: right;
+      box-shadow: 0 20px 70px #0006;
+      animation: sceneAppear 1s both;
+    }
+    .letter-paper.visible { display: block; }
+    .letter-paper h2 {
+      font: 700 32px 'Amiri',serif;
+      text-align: center; margin-bottom: 18px;
+    }
+    .letter-text {
+      font: 21px/2.1 'Amiri',serif;
+      white-space: pre-wrap; min-height: 100px;
+    }
+    .letter-footer {
+      text-align: center; color: #8e4d65;
+      font: 13px 'Cairo',sans-serif; margin-top: 24px;
+    }
+    .letter-home {
+      display: none; margin-top: 22px;
+      padding: 12px 27px; border-radius: 30px;
+      color: #2a0c1b; background: linear-gradient(110deg,#d6a47d,#f1c6bc);
+      text-decoration: none; font: 700 13px 'Cairo',sans-serif;
+    }
+    .letter-home.visible { display: inline-block; }
+    @media(max-width:480px) {
+      .envelope-button { transform: scale(.9); }
+      .letter-paper { padding: 25px 18px; }
+    }
+  </style>
+</head>
+<body class="letter-page">
+  <div class="cinema-grain"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div id="stars"></div>
+
+  <main class="letter-content">
+    <p class="letter-label">FINAL CHAPTER — JUST FOR YOU</p>
+    <h1 class="letter-title">رسالة أخيرة</h1>
+    <p class="letter-intro">في حاجة أخيرة مستنياكي..</p>
+
+    <button class="envelope-button" id="envelopeButton" aria-label="افتحي الظرف">
+      <div class="envelope-paper"></div>
+      <div class="envelope-body"></div>
+      <div class="envelope-flap"></div>
+      <div class="envelope-seal">♥</div>
+    </button>
+
+    <p class="tap-hint" id="tapHint">اضغطي على الظرف عشان تفتحيه</p>
+
+    <article class="letter-paper" id="letterPaper">
+      <h2>إلى كوتي ❤️</h2>
+      <p class="letter-text" id="letterText"></p>
+      <p class="letter-footer">25 ديسمبر 2025 — 25 ديسمبر 2026</p>
+    </article>
+
+    <a href="index.html" class="letter-home" id="letterHome">ارجعي لبداية حكايتنا ↶</a>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    // اكتب رسالتك الحقيقية هنا، كما تحب أن تقرأها.
+    
+const finalLetter = `وصلنا للاخر يحبيبي … مش عارف انتي احساسك اي دلوقتي الموقع عجبك ولا لا ولا عادي مش عارف بس اللي اعرفه اني بجد بحاول ارسم الابتسامه علي وشك القمر… بحاول اعمل كل اللي في جهودي بجد عشان اشوف عنيكي بتلمع …. بعمل كل اللي اقدر عليه عشان اشوفك فرحانه 
+نفس بجد الموقع ده نفتحه مع بعض مش عارف هتتحق ولا لا بس نفسي ونفسي كمان نفتحه مع بعض يوم ٢٥ نفسه بس مش هنعرف نفسي افتحه معاكي عشان اشوف رد فعلك لايف 😂♥️ 
+بس يحبيبي حبيت اختملك الموقع بكلمتين حلوين : بصي يكوتي يمونتي يروح قلبي السنه دي اجمل سنه عدت في حياتي سنه كان فيها حلو كتيييييير اه اتعاركنا كتير واتخاصمنا كتييييير وزعلنا من بعض كتييييير غالبا دا كان كل يوم اصلا 😂😂 بس الحمدلله انتي السكر بتاعي واحسن حد في حياتي اللي بيجي هو ويلم الموضوع ويصالح حتي لو ملهوش ذنب ومتعرفيش ده عندي قدرها ازاي والله باختصار انتي حياتي كلها اقسم بالله السنه دي اجمل سنين حياتي والله اذا مكنتش اجمل سنه اصلا قبل ما تيجي حياتي كانت مضلمه مفهاش اي حاجه اي حاجه كانت بتحصل كنت بكتمها مفيش حد اتكلم معاه جيتي انتي بق نورتي حياتي انا حرفيا بقيت متعلق بيكي تعلق كبير وعلفكره انتي متزعليش من اني متعلق بيكي بالعكس لا انا بقيت اللي هو لازم انجح واعمل اللي فيه حد مستني يشوفني ناجح فيه حد لو شفني مقصر هيزعلني وهيزعل مني فلا انتي رقيب عليا في كل حاجه مفيش حاجه بخبيها عليكي بجد انتي حياتي كلها ♥️
+فيه كلام كتير في نفسي وحاجات كتير مش عارف اقولها بجد ♥️
+يا كوتي قد ما السنه كان فيها خناق كتير بجد وكد بس قد اي ده بين حبنا لبعض والله نفسي يا ايمان تقربي مني اكتر نفسي نبين حبا اكتر ♥️
+السنه عدي فيها تفاصيل كتير اهمها يوم ١٨/١١/٢٠٢٦ احلي يوم لينا مع بعض المهم يروحي تفاصيل كتير والله انا استمتعت جدا انتي حياتي وروحي ♥️
+كان نفسي يكون بينا صور احطها في الموقع 🥺♥️
+المهم يروحي نفسي تكوني جنبي كتير يقلبي نفضل جنب بعض نحب بعض انا بحبك وهفضل طول عمري جنبك عمري ما هسيبك انتي حياتي كلها انتي اللي حيتيني انتي احن واجمل شخص في الدنيا انا يبختي بيكي انتي اجمل حاجه حصلت ليا اكتر حد بيحس بيا انتي احلي من احلي احلي احلي حاجه انتي قمر اوي انتي اكتر حد بخاف عليه والله انتي اكتر حد بدعيله بصي يحبيبي انتي كل كل كل حاجه انا عارف ان الكلام قليل وفيه حاجات كتير والله بس مش عارف اعبر ♥️♥️
+الموقع ده كله معمول عشان يكوتي عشان اقول الكلام ده مكنتش هعرف اقول الكلام ده فيس عشان الدموع دي كلها 🥺♥️
+بحبككككككك يا غلي من عيوني يعونيييييي ♥️🥺
+عيوني حرفيا مايه غرقان حاليا وانا بكتب الرساله 🥺♥️♥️♥️♥️`;
+
+
+    const envelope = document.getElementById("envelopeButton");
+    const paper = document.getElementById("letterPaper");
+    const hint = document.getElementById("tapHint");
+    const home = document.getElementById("letterHome");
+
+    envelope.addEventListener("click", () => {
+      if (envelope.classList.contains("opened")) return;
+
+      envelope.classList.add("opened");
+      hint.textContent = "رسالتك وصلت ❤️";
+
+      setTimeout(() => {
+        document.getElementById("letterText").textContent =
+          finalLetter || "اكتب هنا رسالتك الخاصة لكوتي..";
+        paper.classList.add("visible");
+        home.classList.add("visible");
+        paper.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
